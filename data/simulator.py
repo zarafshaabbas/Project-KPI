@@ -9,7 +9,7 @@ def generate_historical_sales(days=30):
     """Generates historical sales, users, and external factor data."""
     end_date = datetime.now()
     start_date = end_date - timedelta(days=days)
-    date_range = pd.date_range(start=start_date, end=end_date, freq='H')
+    date_range = pd.date_range(start=start_date, end=end_date, freq='h')
     
     data = []
     weather_options = ["Sunny", "Cloudy", "Rainy", "Stormy"]

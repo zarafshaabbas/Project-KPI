@@ -78,7 +78,7 @@ def show_predictive_analytics(df_historical):
         st.write(f"#### Sales Trend: {rev_summary}")
         fig1 = go.Figure()
         fig1.add_trace(go.Scatter(x=df_rev['timestamp'].tail(50), y=df_rev['revenue'].tail(50), name="Actual Revenue", line=dict(color="#4682B4")))
-        future_rev_time = pd.date_range(start=df_rev['timestamp'].iloc[-1], periods=len(rev_forecast_base)+1, freq='H')[1:]
+        future_rev_time = pd.date_range(start=df_rev['timestamp'].iloc[-1], periods=len(rev_forecast_base)+1, freq='h')[1:]
         
         fig1.add_trace(go.Scatter(x=future_rev_time, y=rev_forecast_base, name="Baseline", line=dict(dash='dot', color='#888888')))
         fig1.add_trace(go.Scatter(x=future_rev_time, y=rev_forecast_scen, name="Scenario", line=dict(dash='dash', color='orange', width=3)))
@@ -90,7 +90,7 @@ def show_predictive_analytics(df_historical):
         st.write(f"#### User Traffic: {user_summary}")
         fig2 = go.Figure()
         fig2.add_trace(go.Scatter(x=df_users['timestamp'].tail(50), y=df_users['users'].tail(50), name="Actual Users", line=dict(color="#20B2AA")))
-        future_user_time = pd.date_range(start=df_users['timestamp'].iloc[-1], periods=len(user_forecast_base)+1, freq='H')[1:]
+        future_user_time = pd.date_range(start=df_users['timestamp'].iloc[-1], periods=len(user_forecast_base)+1, freq='h')[1:]
         
         fig2.add_trace(go.Scatter(x=future_user_time, y=user_forecast_base, name="Baseline", line=dict(dash='dot', color='#888888')))
         fig2.add_trace(go.Scatter(x=future_user_time, y=user_forecast_scen, name="Scenario", line=dict(dash='dash', color='#4CAF50', width=3)))
