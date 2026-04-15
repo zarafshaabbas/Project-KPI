@@ -1,3 +1,4 @@
+# Test comment for git tracking
 import streamlit as st
 
 # --- 1. CRITICAL: Page Configuration MUST BE FIRST ---
@@ -164,6 +165,11 @@ else:
 
     if st.sidebar.button("Logout", type="secondary", use_container_width=True):
         logout()
+
+    # Build Marker (for verification)
+    st.sidebar.markdown("---")
+    st.sidebar.caption("🚀 Build: v1.0.1-fixed-offsets")
+    st.sidebar.caption(f"📅 Live Since: {datetime.now().strftime('%H:%M:%S')}")
 
     # Page Routing
     if page == "Dashboard":

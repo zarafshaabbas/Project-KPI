@@ -1,3 +1,4 @@
+# Force fix for pandas frequency alias in generator
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
